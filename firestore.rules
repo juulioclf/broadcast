@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner() {
+      return request.auth != null
+        && request.auth.uid == resource.data.userId;
+    }
+
+    function isCreatingAsSelf() {
+      return request.auth != null
+        && request.auth.uid == request.resource.data.userId;
+    }
+
+    function userIdUnchanged() {
+      return request.resource.data.userId == resource.data.userId;
+    }
+
+    match /connections/{connectionId} {
+      allow read: if isOwner();
+      allow create: if isCreatingAsSelf();
+      allow update: if isOwner() && userIdUnchanged();
+      allow delete: if isOwner();
+    }
+
+    match /contacts/{contactId} {
+      allow read: if isOwner();
+      allow create: if isCreatingAsSelf();
+      allow update: if isOwner() && userIdUnchanged();
+      allow delete: if isOwner();
+    }
+
+    match /messages/{messageId} {
+      allow read: if isOwner();
+      allow create: if isCreatingAsSelf();
+      allow update: if isOwner() && userIdUnchanged();
+      allow delete: if isOwner();
+    }
+  }
+}

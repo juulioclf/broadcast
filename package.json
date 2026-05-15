@@ -1,0 +1,10 @@
+{
+  "name": "broadcast-saas",
+  "private": true,
+  "workspaces": ["web", "functions"],
+  "scripts": {
+    "dev": "cd web && npm run dev",
+    "build": "cd web && npm run build",
+    "deploy": "firebase deploy"
+  }
+}
